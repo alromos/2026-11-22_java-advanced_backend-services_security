@@ -1,0 +1,74 @@
+package by.alromos.java.advanced.security.controller;
+
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.MockMvc;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class InfoControllerTests {
+
+  @Autowired
+  private MockMvc mockMvc;
+
+  @Test
+  void returnsTimestampForValidCredentials() throws Exception {
+    mockMvc.perform(
+        get("/api/info")
+            .with(
+                httpBasic(
+                    "test.user.1@example.org",
+                    "test.user.1"
+                )
+            )
+    )
+        .andExpect(
+            status()
+                .isOk()
+        )
+        .andExpect(
+            jsonPath("$.name")
+                .value("Java Advanced Backend Services: Security")
+        )
+        .andExpect(
+            jsonPath("$.timestamp")
+                .isNotEmpty()
+        );
+  }
+
+  @Test
+  void rejectsAnonymousRequest() throws Exception {
+    mockMvc.perform(
+        get("/api/info")
+    )
+        .andExpect(
+            status()
+                .isUnauthorized()
+        );
+  }
+
+  @Test
+  void rejectsWrongPassword() throws Exception {
+    mockMvc.perform(
+        get("/api/info")
+            .with(
+                httpBasic(
+                    "test.user.1@example.org",
+                    "test.user.0"
+                )
+            )
+    )
+        .andExpect(
+            status()
+                .isUnauthorized()
+        );
+  }
+
+}
