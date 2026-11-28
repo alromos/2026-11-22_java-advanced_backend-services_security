@@ -1,0 +1,10 @@
+java-advanced-security:
+  password:
+    iterations: 10000
+  seed:
+    enabled: true
+    users:
+      - username: test.user.1@example.org
+        password: test.user.1
+      - username: test.user.2@example.org
+        password: test.user.2
