@@ -3,6 +3,7 @@ package by.alromos.java.advanced.security.user;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import by.alromos.java.advanced.security.TestcontainersConfiguration;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -32,6 +33,20 @@ class UserStorageTests {
   void allConfiguredSeedUsersArePersisted() {
     assertThat(userRepository.existsByUsername("test.user.1@example.org")).isTrue();
     assertThat(userRepository.existsByUsername("test.user.2@example.org")).isTrue();
+    assertThat(userRepository.existsByUsername("test.user.3@example.org")).isTrue();
+    assertThat(userRepository.existsByUsername("test.user.4@example.org")).isTrue();
+  }
+
+  @Test
+  void seedUsersHaveConfiguredRoles() {
+    assertThat(rolesOf("test.user.1@example.org")).containsExactlyInAnyOrder(Roles.VIEW_ADMIN, Roles.VIEW_INFO);
+    assertThat(rolesOf("test.user.2@example.org")).containsExactly(Roles.VIEW_ADMIN);
+    assertThat(rolesOf("test.user.3@example.org")).containsExactly(Roles.VIEW_INFO);
+    assertThat(rolesOf("test.user.4@example.org")).isEmpty();
+  }
+
+  private Set<Roles> rolesOf(String username) {
+    return userRepository.findByUsername(username).orElseThrow().getRoles();
   }
 
   @Test

@@ -11,6 +11,8 @@ spring:
       ddl-auto: validate
 
 java-advanced-security:
+  password:
+    iterations: 600000
   seed:
     enabled: false
     users: []
