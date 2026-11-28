@@ -24,56 +24,34 @@ class InfoControllerTests {
   private MockMvc mockMvc;
 
   @Test
-  void returnsTimestampForValidCredentials() throws Exception {
-    mockMvc.perform(
-        get("/api/info")
-            .with(
-                httpBasic(
-                    "test.user.1@example.org",
-                    "test.user.1"
-                )
-            )
-    )
-        .andExpect(
-            status()
-                .isOk()
-        )
-        .andExpect(
-            jsonPath("$.name")
-                .value("Java Advanced Backend Services: Security")
-        )
-        .andExpect(
-            jsonPath("$.timestamp")
-                .isNotEmpty()
-        );
+  void returnsTimestampForUserWithViewInfoRole() throws Exception {
+    mockMvc.perform(get("/api/info").with(httpBasic("test.user.1@example.org", "test.user.1")))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.name").value("Java Advanced Backend Services: Security"))
+        .andExpect(jsonPath("$.timestamp").isNotEmpty());
+
+    mockMvc.perform(get("/api/info").with(httpBasic("test.user.3@example.org", "test.user.3")))
+        .andExpect(status().isOk());
+  }
+
+  @Test
+  void rejectsUserWithoutViewInfoRole() throws Exception {
+    mockMvc.perform(get("/api/info").with(httpBasic("test.user.2@example.org", "test.user.2")))
+        .andExpect(status().isForbidden());
+    mockMvc.perform(get("/api/info").with(httpBasic("test.user.4@example.org", "test.user.4")))
+        .andExpect(status().isForbidden());
   }
 
   @Test
   void rejectsAnonymousRequest() throws Exception {
-    mockMvc.perform(
-        get("/api/info")
-    )
-        .andExpect(
-            status()
-                .isUnauthorized()
-        );
+    mockMvc.perform(get("/api/info"))
+        .andExpect(status().isUnauthorized());
   }
 
   @Test
   void rejectsWrongPassword() throws Exception {
-    mockMvc.perform(
-        get("/api/info")
-            .with(
-                httpBasic(
-                    "test.user.1@example.org",
-                    "test.user.0"
-                )
-            )
-    )
-        .andExpect(
-            status()
-                .isUnauthorized()
-        );
+    mockMvc.perform(get("/api/info").with(httpBasic("test.user.1@example.org", "test.user.0")))
+        .andExpect(status().isUnauthorized());
   }
 
 }

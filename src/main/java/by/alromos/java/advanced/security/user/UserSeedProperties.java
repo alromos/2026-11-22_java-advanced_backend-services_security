@@ -17,8 +17,13 @@ public record UserSeedProperties(
 
   public record SeedUser(
       String username,
-      String password
+      String password,
+      List<Roles> roles
   ) {
+
+    public SeedUser {
+      roles = roles == null ? List.of() : List.copyOf(roles);
+    }
 
   }
 

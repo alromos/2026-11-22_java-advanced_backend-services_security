@@ -6,5 +6,16 @@ java-advanced-security:
     users:
       - username: test.user.1@example.org
         password: test.user.1
+        roles: [VIEW_ADMIN, VIEW_INFO]
       - username: test.user.2@example.org
         password: test.user.2
+        roles: [VIEW_ADMIN]
+      - username: test.user.3@example.org
+        password: test.user.3
+        roles: [VIEW_INFO]
+      - username: test.user.4@example.org
+        password: test.user.4
+        roles: []
+      - username: lockout.user@example.org
+        password: lockout.user
+        roles: []

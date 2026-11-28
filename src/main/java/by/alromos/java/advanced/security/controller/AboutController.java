@@ -25,7 +25,7 @@ public class AboutController {
                 "GET",
                 "/api/info",
                 true,
-                "Returns the application name and the current server timestamp."
+                "Returns the application name and the current server timestamp. Requires the VIEW_INFO role."
             )
         )
     );
