@@ -1,3 +1,7 @@
 spring:
   application:
     name: java.advanced.security
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
